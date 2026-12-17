@@ -41,7 +41,8 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
 
         var masuk = new Button("Masuk", e -> Aksi.jalan(() -> {
             Aksi.set(geo.masuk(nama.getValue(), pass.getValue()));
-            UI.getCurrent().navigate("");
+            // full page load: session sudah tersimpan, dan skrip login otomatis bisa mendeteksi navigasi
+            UI.getCurrent().getPage().setLocation("/");
         }));
         masuk.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         masuk.addClassName("geo-auth-submit");
