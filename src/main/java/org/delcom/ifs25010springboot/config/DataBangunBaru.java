@@ -11,6 +11,11 @@ import org.delcom.ifs25010springboot.domain.entity.Bangun;
  * materi yang judulnya sudah ada di database dilewati, sehingga data lama aman.
  */
 final class DataBangunBaru {
+    private static final String V_36_CM3 = "36 cm³";
+    private static final String V_180_CM3 = "180 cm³";
+    private static final String V_60_CM3 = "60 cm³";
+    private static final String LINGKARAN = "lingkaran";
+
     private DataBangunBaru() { }
 
     static List<Contoh> daftar() {
@@ -18,7 +23,7 @@ final class DataBangunBaru {
             new Contoh(Bangun.LIMAS_SEGITIGA, "Volume Limas Segitiga",
                 "Limas segitiga beralas segitiga dan memiliki 3 sisi tegak berbentuk segitiga. Jumlah sisinya 4, rusuknya 6, dan titik sudutnya 4.\nVolume: V = 1/3 × luas alas × tinggi\nContoh: alas segitiga dengan a = 6 cm dan t = 4 cm (luas alas 12 cm²), tinggi limas 9 cm. Volume = 1/3 × 12 × 9 = 36 cm³.",
                 "limas-segitiga.png", List.of(
-                    s("Limas segitiga dengan luas alas 12 cm² dan tinggi 9 cm memiliki volume ...", "18 cm³", "36 cm³", "54 cm³", "108 cm³", "B"),
+                    s("Limas segitiga dengan luas alas 12 cm² dan tinggi 9 cm memiliki volume ...", "18 cm³", V_36_CM3, "54 cm³", "108 cm³", "B"),
                     s("Banyak rusuk pada limas segitiga adalah ...", "3", "4", "6", "9", "C"),
                     s("Rumus volume limas segitiga adalah ...", "luas alas × tinggi", "1/3 × luas alas × tinggi", "1/2 × luas alas × tinggi", "3 × luas alas × tinggi", "B"))),
 
@@ -32,7 +37,7 @@ final class DataBangunBaru {
             new Contoh(Bangun.PRISMA_SEGIEMPAT, "Volume Prisma Segi Empat",
                 "Prisma segi empat beralas persegi panjang dan memiliki 6 sisi, 12 rusuk, serta 8 titik sudut. Bentuknya sama dengan balok jika sisi tegaknya tegak lurus terhadap alas.\nVolume: V = luas alas × T = p × l × T\nContoh: p = 8 cm, l = 5 cm, T = 6 cm. Volume = 8 × 5 × 6 = 240 cm³.",
                 "prisma-segiempat.png", List.of(
-                    s("Prisma beralas persegi panjang 8 cm × 5 cm dan tinggi 6 cm memiliki volume ...", "120 cm³", "240 cm³", "180 cm³", "480 cm³", "B"),
+                    s("Prisma beralas persegi panjang 8 cm × 5 cm dan tinggi 6 cm memiliki volume ...", "120 cm³", "240 cm³", V_180_CM3, "480 cm³", "B"),
                     s("Jika luas alas prisma 30 cm² dan tingginya 7 cm, volumenya adalah ...", "37 cm³", "150 cm³", "210 cm³", "420 cm³", "C"),
                     s("Banyak titik sudut pada prisma segi empat adalah ...", "4", "6", "8", "12", "C"))),
 
@@ -48,7 +53,7 @@ final class DataBangunBaru {
                 "limas-segienam.png", List.of(
                     s("Banyak rusuk pada limas segi enam adalah ...", "7", "12", "14", "18", "B"),
                     s("Banyak sisi pada limas segi enam adalah ...", "6", "7", "8", "12", "B"),
-                    s("Limas dengan luas alas 36 cm² dan tinggi 5 cm memiliki volume ...", "60 cm³", "90 cm³", "180 cm³", "30 cm³", "A"))),
+                    s("Limas dengan luas alas 36 cm² dan tinggi 5 cm memiliki volume ...", V_60_CM3, "90 cm³", V_180_CM3, "30 cm³", "A"))),
 
             new Contoh(Bangun.SETENGAH_BOLA, "Volume dan Luas Permukaan Setengah Bola",
                 "Setengah bola terbentuk jika sebuah bola dipotong tepat di tengah. Bangun ini memiliki 1 sisi lengkung dan 1 alas berbentuk lingkaran.\nVolume: V = 2/3 × π × r³\nLuas permukaan (dengan alas): L = 3 × π × r²\nContoh: r = 6 cm (π = 3,14). Volume = 2/3 × 3,14 × 216 = 452,16 cm³.",
@@ -67,16 +72,16 @@ final class DataBangunBaru {
             new Contoh(Bangun.LIMAS_PERSEGI_PANJANG, "Volume Limas Persegi Panjang",
                 "Limas persegi panjang beralas persegi panjang p × l dan memiliki 4 sisi tegak berbentuk segitiga yang bertemu di satu titik puncak. Jumlah sisinya 5, rusuknya 8, dan titik sudutnya 5.\nVolume: V = 1/3 × p × l × t\nContoh: p = 9 cm, l = 6 cm, t = 10 cm. Volume = 1/3 × 9 × 6 × 10 = 180 cm³.",
                 "limas-persegi-panjang.png", List.of(
-                    s("Limas beralas 9 cm × 6 cm dengan tinggi 10 cm memiliki volume ...", "90 cm³", "180 cm³", "540 cm³", "60 cm³", "B"),
-                    s("Limas dengan p = 12 cm, l = 5 cm, dan t = 9 cm memiliki volume ...", "180 cm³", "540 cm³", "60 cm³", "108 cm³", "A"),
-                    s("Sisi tegak limas persegi panjang berbentuk ...", "persegi panjang", "segitiga", "trapesium", "lingkaran", "B"))),
+                    s("Limas beralas 9 cm × 6 cm dengan tinggi 10 cm memiliki volume ...", "90 cm³", V_180_CM3, "540 cm³", V_60_CM3, "B"),
+                    s("Limas dengan p = 12 cm, l = 5 cm, dan t = 9 cm memiliki volume ...", V_180_CM3, "540 cm³", V_60_CM3, "108 cm³", "A"),
+                    s("Sisi tegak limas persegi panjang berbentuk ...", "persegi panjang", "segitiga", "trapesium", LINGKARAN, "B"))),
 
             new Contoh(Bangun.TETRAHEDRON, "Volume Tetrahedron Beraturan",
                 "Tetrahedron beraturan adalah limas segitiga yang keempat sisinya berupa segitiga sama sisi yang kongruen. Bangun ini memiliki 4 sisi, 6 rusuk sama panjang, dan 4 titik sudut. Tetrahedron termasuk salah satu dari lima bangun Platonik.\nVolume: V = a³ / (6√2)\nContoh: a = 6 cm. V = 216 / (6√2) = 36/√2 = 18√2 ≈ 25,46 cm³.",
                 "tetrahedron.png", List.of(
                     s("Banyak rusuk pada tetrahedron adalah ...", "4", "6", "8", "12", "B"),
-                    s("Keempat sisi tetrahedron beraturan berbentuk ...", "persegi", "segitiga sama sisi", "segitiga siku-siku", "lingkaran", "B"),
-                    s("Volume tetrahedron beraturan dengan rusuk 6 cm adalah ...", "18√2 cm³", "36 cm³", "72√2 cm³", "216 cm³", "A"))),
+                    s("Keempat sisi tetrahedron beraturan berbentuk ...", "persegi", "segitiga sama sisi", "segitiga siku-siku", LINGKARAN, "B"),
+                    s("Volume tetrahedron beraturan dengan rusuk 6 cm adalah ...", "18√2 cm³", V_36_CM3, "72√2 cm³", "216 cm³", "A"))),
 
             new Contoh(Bangun.PRISMA_SEGILIMA, "Volume Prisma Segi Lima Beraturan",
                 "Alas prisma ini berupa segi lima beraturan dengan sisi s. Luas alasnya sekitar 1,72 × s². Prisma segi lima memiliki 7 sisi, 15 rusuk, dan 10 titik sudut.\nVolume: V = luas alas × T ≈ 1,72 × s² × T\nContoh: s = 4 cm dan T = 10 cm. Luas alas ≈ 27,53 cm², sehingga volume ≈ 275,28 cm³.",
@@ -88,8 +93,8 @@ final class DataBangunBaru {
             new Contoh(Bangun.LIMAS_TERPANCUNG, "Volume Limas Terpancung Persegi",
                 "Limas terpancung diperoleh dengan memotong limas sejajar alasnya. Pada limas persegi, alas bawahnya persegi bersisi a dan alas atasnya persegi bersisi b. Bangun ini memiliki 6 sisi, 12 rusuk, 8 titik sudut, dan sisi tegak berbentuk trapesium.\nVolume: V = 1/3 × t × (a² + a × b + b²)\nContoh: a = 6 cm, b = 3 cm, t = 4 cm. a² + ab + b² = 63, sehingga volume = 1/3 × 4 × 63 = 84 cm³.",
                 "limas-terpancung.png", List.of(
-                    s("Volume limas terpancung dengan a = 6, b = 3, t = 4 adalah ...", "63 cm³", "84 cm³", "252 cm³", "36 cm³", "B"),
-                    s("Sisi tegak limas terpancung berbentuk ...", "segitiga", "trapesium", "persegi", "lingkaran", "B"),
+                    s("Volume limas terpancung dengan a = 6, b = 3, t = 4 adalah ...", "63 cm³", "84 cm³", "252 cm³", V_36_CM3, "B"),
+                    s("Sisi tegak limas terpancung berbentuk ...", "segitiga", "trapesium", "persegi", LINGKARAN, "B"),
                     s("Banyak titik sudut pada limas terpancung persegi adalah ...", "5", "6", "8", "12", "C"))),
 
             new Contoh(Bangun.ELIPSOID, "Volume Elipsoid",

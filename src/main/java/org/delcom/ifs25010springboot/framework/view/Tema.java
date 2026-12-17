@@ -15,13 +15,6 @@ final class Tema {
             <polygon points="102,14 118,44 86,44" fill="#14b8a6"/>
             </svg></div>""";
 
-    private static final String UTAMA = """
-            body{background:linear-gradient(180deg,#f3f7ff,#eefaf8);}
-            h2{color:#1e3a8a;}
-            vaadin-button{background:#e3edff;color:#1d4ed8;border-radius:10px;}
-            vaadin-button:hover{background:#d3e3ff;}
-            """;
-
     static Html logo() { return new Html(LOGO); }
     static Html utama() { return new Html("<span class=\"geo-theme-anchor\"></span>"); }
 }

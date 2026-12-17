@@ -14,6 +14,8 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
  */
 public class ImagePreviewDialog extends Dialog {
 
+    private static final String TRANSFORM = "transform";
+
     private boolean zoomed = false;
 
     public ImagePreviewDialog(String titleText, String imageUrl) {
@@ -36,7 +38,7 @@ public class ImagePreviewDialog extends Dialog {
 
         Image image = new Image(imageUrl, titleText);
         image.addClassName("zoomable-preview-image");
-        image.getStyle().set("transform", "scale(1.0)");
+        image.getStyle().set(TRANSFORM, "scale(1.0)");
 
         Div container = new Div(image);
         container.addClassName("zoom-preview-container");
@@ -50,12 +52,12 @@ public class ImagePreviewDialog extends Dialog {
         Runnable syncZoom = () -> {
             if (zoomed) {
                 image.addClassName("zoomed");
-                image.getStyle().set("transform", "scale(1.8)");
+                image.getStyle().set(TRANSFORM, "scale(1.8)");
                 zoomInButton.setEnabled(false);
                 zoomOutButton.setEnabled(true);
             } else {
                 image.removeClassName("zoomed");
-                image.getStyle().set("transform", "scale(1.0)");
+                image.getStyle().set(TRANSFORM, "scale(1.0)");
                 zoomInButton.setEnabled(true);
                 zoomOutButton.setEnabled(false);
             }

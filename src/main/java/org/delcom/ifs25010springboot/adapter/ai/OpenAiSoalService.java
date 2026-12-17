@@ -25,6 +25,7 @@ public class OpenAiSoalService implements IGeoAiService {
             "pertanyaan", "opsiA", "opsiB", "opsiC", "opsiD" (string), dan "jawaban" (salah satu "A","B","C","D").
             Contoh: [{"pertanyaan":"Volume kubus sisi 3 cm?","opsiA":"9","opsiB":"18","opsiC":"27","opsiD":"81","jawaban":"C"}]
             """;
+    private static final String KUNCI_CONTENT = "content";
     private final String endpoint;
     private final String apiKey;
     private final String model;
@@ -51,8 +52,8 @@ public class OpenAiSoalService implements IGeoAiService {
         root.put("model", model);
         root.put("temperature", 0.3);
         ArrayNode pesan = root.putArray("messages");
-        pesan.addObject().put("role", "system").put("content", SYSTEM_PROMPT);
-        pesan.addObject().put("role", "user").put("content", prompt.trim());
+        pesan.addObject().put("role", "system").put(KUNCI_CONTENT, SYSTEM_PROMPT);
+        pesan.addObject().put("role", "user").put(KUNCI_CONTENT, prompt.trim());
         HttpRequest request = HttpRequest.newBuilder().uri(URI.create(alamat(endpoint)))
                 .timeout(Duration.ofSeconds(60)).header("Content-Type", "application/json")
                 .header("Authorization", "Bearer " + apiKey)
@@ -73,7 +74,7 @@ public class OpenAiSoalService implements IGeoAiService {
 
     private List<AiSoal> baca(String body) {
         try {
-            String isi = json.readTree(body).path("choices").path(0).path("message").path("content").asString("");
+            String isi = json.readTree(body).path("choices").path(0).path("message").path(KUNCI_CONTENT).asString("");
             JsonNode larik = json.readTree(ambilLarik(isi));
             if (larik.isEmpty()) throw new DomainException("Respons AI tidak berisi soal.");
             List<AiSoal> hasil = new ArrayList<>();

@@ -14,6 +14,8 @@ import java.util.UUID;
  */
 public class FileStorage {
 
+    private static final String URL_UPLOADS = "/uploads/";
+
     private final Path rootDir;
 
     public FileStorage(String uploadDir) {
@@ -39,7 +41,7 @@ public class FileStorage {
             Files.createDirectories(rootDir);
             Path target = rootDir.resolve(storedName);
             Files.write(target, content);
-            return "/uploads/" + storedName;
+            return URL_UPLOADS + storedName;
         } catch (IOException ex) {
             throw new UncheckedIOException("Gagal menyimpan file unggahan.", ex);
         }
@@ -52,8 +54,8 @@ public class FileStorage {
      * @return resolved file path
      */
     public Path resolve(String storedPath) {
-        String cleaned = storedPath.startsWith("/uploads/")
-                ? storedPath.substring("/uploads/".length())
+        String cleaned = storedPath.startsWith(URL_UPLOADS)
+                ? storedPath.substring(URL_UPLOADS.length())
                 : storedPath;
         return rootDir.resolve(cleaned).normalize();
     }

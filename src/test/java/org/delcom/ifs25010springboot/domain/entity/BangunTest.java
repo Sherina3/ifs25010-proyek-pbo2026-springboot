@@ -42,7 +42,7 @@ class BangunTest {
             assertFalse(b.kategori.isBlank(), b.name());
             assertFalse(b.ikon.isBlank(), b.name());
             assertFalse(b.rumusVolume.isBlank(), b.name());
-            assertTrue(b.ukuran.length > 0, b.name());
+            assertTrue(b.ukuran().length > 0, b.name());
             // kolom materi.bangun bertipe VARCHAR(50)
             assertTrue(b.name().length() <= 50, b.name());
         }

@@ -40,17 +40,18 @@ public final class DotEnv {
                     continue;
                 }
                 int eqIndex = line.indexOf('=');
-                if (eqIndex <= 0) {
-                    continue;
-                }
-                String key = line.substring(0, eqIndex).trim();
-                String value = stripQuotes(line.substring(eqIndex + 1).trim());
-                if (System.getenv(key) == null && System.getProperty(key) == null) {
-                    System.setProperty(key, value);
+                if (eqIndex > 0) {
+                    setProperti(line.substring(0, eqIndex).trim(), stripQuotes(line.substring(eqIndex + 1).trim()));
                 }
             }
         } catch (IOException ex) {
             throw new UncheckedIOException("Failed to read .env file: " + path, ex);
+        }
+    }
+
+    private static void setProperti(String key, String value) {
+        if (System.getenv(key) == null && System.getProperty(key) == null) {
+            System.setProperty(key, value);
         }
     }
 

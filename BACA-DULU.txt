@@ -53,3 +53,9 @@ CATATAN PENTING SEBELUM DIKUMPULKAN / DEPLOY
 5. Ubah password admin dan pastikan file rahasia tidak masuk ke repository.
 
 Status di atas ditulis apa adanya: aplikasi lokal dan data pembelajaran telah disiapkan, tetapi AI eksternal, pengujian coverage 100%, dan deployment tetap memerlukan kredensial/validasi lingkungan yang tidak bisa dibuat dari ZIP.
+
+GAMBAR TIDAK MUNCUL / PATH /uploads/... TIDAK TERSEDIA
+Gambar materi disimpan di folder uploads/ dan path-nya (/uploads/...) disimpan di database (folder data/).
+Jika folder data/ dipindahkan tanpa folder uploads/, gambar akan hilang. Sekarang aplikasi memulihkan gambar seed
+secara otomatis saat dijalankan. Gambar yang kamu unggah sendiri harus ikut disalin bersama folder uploads/.
+Jalankan dari folder proyek (JALANKAN.bat) agar data/ dan uploads/ dibuat di tempat yang sama.
