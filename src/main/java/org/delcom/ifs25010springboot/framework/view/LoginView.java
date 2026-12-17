@@ -1,5 +1,6 @@
 package org.delcom.ifs25010springboot.framework.view;
 
+import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
@@ -28,11 +29,15 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         nama.setPlaceholder("Masukkan username");
         nama.setWidthFull();
         nama.setId("login-username");
+        nama.getElement().setAttribute("name", "username");
+        nama.setAutocomplete(com.vaadin.flow.component.textfield.Autocomplete.USERNAME);
 
         var pass = new PasswordField("Password");
         pass.setPlaceholder("Masukkan password");
         pass.setWidthFull();
         pass.setId("login-password");
+        pass.getElement().setAttribute("name", "password");
+        pass.setAutocomplete(com.vaadin.flow.component.textfield.Autocomplete.CURRENT_PASSWORD);
 
         var masuk = new Button("Masuk", e -> Aksi.jalan(() -> {
             Aksi.set(geo.masuk(nama.getValue(), pass.getValue()));
@@ -42,6 +47,8 @@ public class LoginView extends VerticalLayout implements BeforeEnterObserver {
         masuk.addClassName("geo-auth-submit");
         masuk.setWidthFull();
         masuk.setId("login-submit");
+        masuk.getElement().setAttribute("type", "submit");
+        masuk.addClickShortcut(Key.ENTER);
 
         var judul = new H1("GeoLab");
         judul.addClassName("geo-judul");
