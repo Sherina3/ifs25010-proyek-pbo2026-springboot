@@ -39,7 +39,88 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         user = Aksi.user();
         if (user == null) { event.forwardTo(LoginView.class); return; }
         renderShell();
+        tampilkan(event);
+    }
+
+    /** Menampilkan isi halaman; setiap route turunan mengganti method ini. */
+    protected void tampilkan(BeforeEnterEvent event) {
         dashboard();
+    }
+
+    void ke(String path) {
+        UI.getCurrent().navigate(path);
+    }
+
+    void keMateri(Bangun bangun) {
+        UI.getCurrent().navigate("materi", QueryParameters.simple(Map.of("bangun", bangun.name())));
+    }
+
+    void bukaMateriId(Optional<Integer> id, BeforeEnterEvent event) {
+        var ketemu = id.flatMap(i -> geo.materi("", UrutMateri.TERBARU).stream().filter(x -> i.equals(x.id())).findFirst());
+        if (ketemu.isPresent()) buka(ketemu.get());
+        else event.forwardTo("materi");
+    }
+
+    void kelolaMateri(BeforeEnterEvent event) {
+        if (user.admin()) form(null);
+        else event.forwardTo("");
+    }
+
+    @Route("materi")
+    public static class MateriView extends MainView {
+        public MateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) {
+            Bangun awal = null;
+            var nama = event.getLocation().getQueryParameters().getSingleParameter("bangun");
+            if (nama.isPresent()) {
+                try { awal = Bangun.valueOf(nama.get()); } catch (IllegalArgumentException ex) { awal = null; }
+            }
+            daftarMateriFilter(awal);
+        }
+    }
+
+    @Route("materi/:id")
+    public static class DetailMateriView extends MainView {
+        public DetailMateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) {
+            bukaMateriId(event.getRouteParameters().getInteger("id"), event);
+        }
+    }
+
+    @Route("kalkulator")
+    public static class KalkulatorView extends MainView {
+        public KalkulatorView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) { kalkulator(); }
+    }
+
+    @Route("riwayat")
+    public static class RiwayatView extends MainView {
+        public RiwayatView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) { riwayat(); }
+    }
+
+    @Route("profil")
+    public static class ProfilView extends MainView {
+        public ProfilView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) { profil(); }
+    }
+
+    @Route("kelola")
+    public static class KelolaMateriView extends MainView {
+        public KelolaMateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
+
+        @Override
+        protected void tampilkan(BeforeEnterEvent event) { kelolaMateri(event); }
     }
 
     private void renderShell() {
@@ -53,12 +134,12 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         nav.addClassName("geo-sidebar-nav");
         nav.setPadding(false);
         nav.setSpacing(false);
-        nav.add(navButton("⌂", "Beranda", this::dashboard),
-                navButton("▦", "Materi", this::daftarMateri),
-                navButton("∑", "Kalkulator", this::kalkulator),
-                navButton("✓", "Riwayat kuis", this::riwayat),
-                navButton("◉", "Profil", this::profil));
-        if (user.admin()) nav.add(navButton("＋", "Kelola materi", () -> form(null)));
+        nav.add(navButton("⌂", "Beranda", () -> ke("")),
+                navButton("▦", "Materi", () -> ke("materi")),
+                navButton("∑", "Kalkulator", () -> ke("kalkulator")),
+                navButton("✓", "Riwayat kuis", () -> ke("riwayat")),
+                navButton("◉", "Profil", () -> ke("profil")));
+        if (user.admin()) nav.add(navButton("＋", "Kelola materi", () -> ke("kelola")));
         var sidebarBottom = new VerticalLayout(new Span("BELAJAR SETIAP HARI"), new Paragraph("Pahami konsep, coba rumus, lalu uji kemampuanmu."));
         sidebarBottom.addClassName("geo-sidebar-note");
         var keluar = new Button("Keluar akun", e -> { Aksi.set(null); UI.getCurrent().navigate(LoginView.class); });
@@ -107,7 +188,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         return b;
     }
 
-    private void dashboard() {
+    void dashboard() {
         isi.removeAll();
         var materi = geo.materi("", UrutMateri.TERBARU);
         var hasil = geo.riwayat(user);
@@ -119,7 +200,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         var copy = new Div();
         copy.add(new Span("LEARN • EXPLORE • MASTER"), new H1("Jelajahi dunia\nbangun ruang."),
                 new Paragraph("Kenali " + Bangun.values().length + " jenis bangun ruang, coba rumusnya di kalkulator, lalu uji kemampuanmu lewat kuis."));
-        var mulai = new Button("Mulai belajar →", e -> daftarMateri());
+        var mulai = new Button("Mulai belajar →", e -> ke("materi"));
         mulai.addClassName("geo-hero-cta");
         copy.add(mulai);
         copy.addClassName("geo-hero-copy");
@@ -145,7 +226,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         var teksHariIni = new Div(new Span("BANGUN RUANG HARI INI"), new H3(hariIni.label),
                 new Paragraph(hariIni.kategori + " • " + hariIni.rumusVolume));
         teksHariIni.addClassName("geo-daily-text");
-        var lihat = new Button("Lihat materinya →", e -> daftarMateriFilter(hariIni));
+        var lihat = new Button("Lihat materinya →", e -> keMateri(hariIni));
         lihat.addClassName("geo-card-button");
         var fokus = new Div(glyph, teksHariIni, lihat);
         fokus.addClassName("geo-daily-card");
@@ -168,16 +249,16 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         insight.setWidthFull();
 
         var head = sectionHeading("Mulai dari sini", "Pilih jalur belajar yang ingin kamu jelajahi.");
-        var shortcuts = new HorizontalLayout(actionCard("▦", "Jelajahi materi", "Kenali bentuk, sifat, dan rumus bangun ruang.", "Buka materi", this::daftarMateri),
-                actionCard("∑", "Kalkulator volume", "Masukkan ukuran dan hitung volume secara langsung.", "Coba kalkulator", this::kalkulator),
-                actionCard("✓", "Uji pemahaman", "Kerjakan latihan pilihan ganda dan simpan nilaimu.", "Pilih kuis", this::daftarMateri));
+        var shortcuts = new HorizontalLayout(actionCard("▦", "Jelajahi materi", "Kenali bentuk, sifat, dan rumus bangun ruang.", "Buka materi", () -> ke("materi")),
+                actionCard("∑", "Kalkulator volume", "Masukkan ukuran dan hitung volume secara langsung.", "Coba kalkulator", () -> ke("kalkulator")),
+                actionCard("✓", "Uji pemahaman", "Kerjakan latihan pilihan ganda dan simpan nilaimu.", "Pilih kuis", () -> ke("materi")));
         shortcuts.addClassName("geo-shortcuts");
 
         var galeriTitle = sectionHeading("Galeri bangun ruang", "Ketuk salah satu bangun untuk langsung melihat materinya.");
         var galeri = new Div();
         galeri.addClassName("geo-shape-gallery");
         for (Bangun b : Bangun.values()) {
-            var chip = new Button(b.ikon + "  " + b.label, e -> daftarMateriFilter(b));
+            var chip = new Button(b.ikon + "  " + b.label, e -> keMateri(b));
             chip.addClassName("geo-shape-chip");
             chip.addClassName("geo-cat-" + kelasKategori(b));
             galeri.add(chip);
@@ -262,7 +343,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         label.addClassName("geo-topic-label");
         label.addClassName("geo-cat-" + kelasKategori(m.bangun()));
         d.add(label, new H3(m.judul()), new Paragraph(ringkas(m.isi())));
-        var b = new Button("Pelajari materi →", e -> buka(m));
+        var b = new Button("Pelajari materi →", e -> ke("materi/" + m.id()));
         b.addClassName("geo-card-button");
         d.add(b);
         return d;
@@ -273,11 +354,11 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         return r.length() > 125 ? r.substring(0, 122) + "..." : r;
     }
 
-    private void daftarMateri() {
+    void daftarMateri() {
         daftarMateriFilter(null);
     }
 
-    private void daftarMateriFilter(Bangun awal) {
+    void daftarMateriFilter(Bangun awal) {
         isi.removeAll();
         isi.add(sectionHeading("Perpustakaan materi", "Pilih topik yang ingin dipelajari. Gunakan pencarian untuk menemukan materi lebih cepat."));
         var cari = new TextField();
@@ -313,7 +394,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         filter.addValueChangeListener(e -> muat.run());
         kategori.addValueChangeListener(e -> muat.run());
         if (user.admin()) {
-            var tambah = new Button("＋ Tambah materi", e -> form(null));
+            var tambah = new Button("＋ Tambah materi", e -> ke("kelola"));
             tambah.addClassName("geo-primary-button");
             isi.add(tambah);
         }
@@ -321,7 +402,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         muat.run();
     }
 
-    private void form(Materi lama) {
+    void form(Materi lama) {
         isi.removeAll();
         isi.add(sectionHeading(lama == null ? "Tambah materi baru" : "Perbarui materi", "Lengkapi judul, jenis bangun, isi pembelajaran, dan gambar pendukung."));
         var judul = new TextField("Judul materi");
@@ -336,16 +417,16 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         if (lama != null) { judul.setValue(lama.judul()); bangun.setValue(lama.bangun()); teks.setValue(lama.isi()); }
         var simpan = new Button("Simpan materi", e -> Aksi.jalan(() -> {
             geo.simpan(user, new Materi(lama == null ? null : lama.id(), judul.getValue(), bangun.getValue(), teks.getValue(), gambar[0]));
-            Notification.show("Materi berhasil disimpan."); daftarMateri();
+            Notification.show("Materi berhasil disimpan."); ke("materi");
         }));
         simpan.addClassName("geo-primary-button");
         isi.add(judul, bangun, teks, new Span("Gambar pendukung (PNG/JPG/WEBP, maks. 5 MB)"), Aksi.unggah(storage, gambar),
-                new HorizontalLayout(simpan, new Button("Batal", e -> daftarMateri())));
+                new HorizontalLayout(simpan, new Button("Batal", e -> ke("materi"))));
     }
 
-    private void buka(Materi m) {
+    void buka(Materi m) {
         isi.removeAll();
-        var back = new Button("← Kembali ke materi", e -> daftarMateri());
+        var back = new Button("← Kembali ke materi", e -> ke("materi"));
         back.addClassName("geo-back-button");
         var intro = new Div(new Span(m.bangun().ikon + "  " + m.bangun().label + " • " + m.bangun().kategori), new H1(m.judul()), new Paragraph("Pelajari konsep dan rumus berikut, lalu kerjakan kuis untuk menguji pemahaman."));
         intro.addClassName("geo-lesson-intro");
@@ -385,7 +466,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
             dialog.addClassName("geo-result-dialog");
             var box = new VerticalLayout(new Span("HASIL KUIS"), new H1(nilai + "/100"),
                     new H3(nilai >= 80 ? "Hebat! Pemahamanmu sangat baik." : nilai >= 60 ? "Bagus, terus tingkatkan." : "Ayo pelajari kembali materinya."),
-                    new Paragraph("Nilai sudah tersimpan di riwayat kuismu."), new Button("Lihat riwayat", ev -> { dialog.close(); riwayat(); }),
+                    new Paragraph("Nilai sudah tersimpan di riwayat kuismu."), new Button("Lihat riwayat", ev -> { dialog.close(); ke("riwayat"); }),
                     new Button("Tutup", ev -> dialog.close()));
             box.setAlignItems(Alignment.CENTER);
             dialog.add(box); dialog.open();
@@ -394,7 +475,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         var adminActions = new HorizontalLayout();
         if (user.admin()) {
             adminActions.add(new Button("Ubah materi", e -> form(m)),
-                    new Button("Hapus materi", e -> Aksi.jalan(() -> { geo.hapusMateri(user, m.id()); daftarMateri(); Notification.show("Materi dihapus."); })),
+                    new Button("Hapus materi", e -> Aksi.jalan(() -> { geo.hapusMateri(user, m.id()); ke("materi"); Notification.show("Materi dihapus."); })),
                     new Button("Tambah soal", e -> formSoal(m, null)), new Button("Buat soal dengan AI", e -> formAi(m)));
             for (Soal s : daftarSoal) {
                 adminActions.add(new Button("Edit soal #" + s.id(), e -> formSoal(m, s)),
@@ -473,7 +554,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         isi.add(prompt, new HorizontalLayout(buat, simpan), pratinjau, new Button("Kembali", e -> buka(m)));
     }
 
-    private void kalkulator() {
+    void kalkulator() {
         isi.removeAll();
         isi.add(sectionHeading("Kalkulator volume", "Pilih bangun ruang, pilih satuan, masukkan ukuran, dan dapatkan hasil perhitungan."));
         var bangun = new ComboBox<Bangun>("Pilih bangun ruang", Bangun.values());
@@ -525,11 +606,11 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         isi.add(panel);
     }
 
-    private void riwayat() {
+    void riwayat() {
         isi.removeAll();
         isi.add(sectionHeading("Riwayat kuis", "Lihat hasil latihan yang pernah kamu kerjakan."));
         var data = geo.riwayat(user);
-        if (data.isEmpty()) { var empty = new Div(new H3("Belum ada riwayat"), new Paragraph("Selesaikan latihan pada salah satu materi untuk melihat hasilnya di sini."), new Button("Cari materi", e -> daftarMateri())); empty.addClassName("geo-empty-state"); isi.add(empty); return; }
+        if (data.isEmpty()) { var empty = new Div(new H3("Belum ada riwayat"), new Paragraph("Selesaikan latihan pada salah satu materi untuk melihat hasilnya di sini."), new Button("Cari materi", e -> ke("materi"))); empty.addClassName("geo-empty-state"); isi.add(empty); return; }
         var grid = new VerticalLayout(); grid.addClassName("geo-history-list");
         for (Hasil h : data) {
             var nilai = new H2(h.nilai() + "/100"); nilai.addClassName("geo-history-score");
@@ -539,7 +620,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         isi.add(grid);
     }
 
-    private void profil() {
+    void profil() {
         isi.removeAll();
         isi.add(sectionHeading("Profil akun", "Perbarui informasi pribadi dan keamanan akunmu."));
         var nama = new TextField("Nama lengkap"); nama.setValue(user.fullName()); nama.setWidthFull();

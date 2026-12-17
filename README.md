@@ -48,6 +48,10 @@ Fitur AI memerlukan layanan AI eksternal yang kompatibel dengan format OpenAI. S
 
 Konfigurasi produksi menggunakan variabel `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`, `ROOT_USERNAME`, `ROOT_PASSWORD`, `UPLOAD_DIR`, dan `APP_PORT`. Jenkins, SonarQube, Trivy, dan deployment Delcom tetap memerlukan server serta kredensial dari kelas atau pemilik proyek.
 
+## Panduan Jenkins, SonarQube, dan deploy
+
+Lihat `PANDUAN-DEPLOY.md`. Port bawaan di luar mode lokal adalah 5701 (dapat diubah dengan `APP_PORT`).
+
 ## Testing dan status validasi
 
 Unit test awal untuk aturan domain, validasi entitas, perhitungan volume, dan use case sudah ditambahkan. Target JaCoCo 100% dari spesifikasi tugas belum boleh dianggap tercapai sebelum seluruh test dijalankan dengan JDK 25 dan laporan coverage diperiksa. Pipeline Jenkins juga belum dinyatakan lulus. Jalankan `mvn clean verify` di lingkungan JDK 25 untuk melihat hasil aktual.

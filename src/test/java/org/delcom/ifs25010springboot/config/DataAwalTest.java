@@ -57,4 +57,26 @@ class DataAwalTest {
         }
         assertTrue(repo.semuaMateri().isEmpty());
     }
+
+    @Test void memulihkanGambarYangHilangTanpaMenggandakanMateriDanSoal() throws Exception {
+        var repo = new InMemoryGeoRepository();
+        var storage = new FileStorage(temporary.toString());
+        ApplicationRunner runner = new DataAwal().isiDataAwal(repo, storage);
+        runner.run(null);
+        int jumlahSoal = repo.questions.size();
+
+        Materi pertama = repo.semuaMateri().get(0);
+        Materi kedua = repo.semuaMateri().get(1);
+        Files.delete(storage.resolve(pertama.imagePath()));              // file upload hilang
+        repo.simpan(new Materi(kedua.id(), kedua.judul(), kedua.bangun(), kedua.isi(), null)); // path kosong
+
+        runner.run(null);
+
+        assertEquals(36, repo.semuaMateri().size());
+        assertEquals(jumlahSoal, repo.questions.size());
+        for (Materi m : repo.semuaMateri()) {
+            assertNotNull(m.imagePath(), m.judul());
+            assertTrue(Files.exists(storage.resolve(m.imagePath())), m.judul());
+        }
+    }
 }

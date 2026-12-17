@@ -2,6 +2,7 @@ package org.delcom.ifs25010springboot.config;
 
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.nio.file.Files;
 import java.util.List;
 import java.util.Map;
 import org.springframework.boot.ApplicationRunner;
@@ -185,18 +186,33 @@ public class DataAwal {
         return hasil;
     }
 
+    /** Menyalin gambar seed dari classpath ke folder upload dan mengembalikan path /uploads/... */
+    private static String salinGambar(Contoh c, FileStorage storage) {
+        try (var in = new ClassPathResource("seed/" + c.gambar()).getInputStream()) {
+            return storage.save(c.gambar(), in.readAllBytes());
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
+    }
+
+    /**
+     * Mengisi materi seed yang belum ada. Untuk materi yang sudah ada tetapi file gambarnya
+     * hilang dari folder upload (misalnya folder uploads/ tidak ikut dipindahkan bersama
+     * folder data/), gambar dipulihkan dari seed sehingga path /uploads/... tersedia kembali.
+     */
     @Bean
     ApplicationRunner isiDataAwal(IGeoRepository repo, FileStorage storage) {
         return args -> {
             for (Contoh c : DATA) {
-                if (repo.semuaMateri().stream().anyMatch(m -> m.judul().equals(c.judul()))) continue;
-                String path;
-                try (var in = new ClassPathResource("seed/" + c.gambar()).getInputStream()) {
-                    path = storage.save(c.gambar(), in.readAllBytes());
-                } catch (IOException ex) {
-                    throw new UncheckedIOException(ex);
+                var ada = repo.semuaMateri().stream().filter(m -> m.judul().equals(c.judul())).findFirst();
+                if (ada.isPresent()) {
+                    Materi m = ada.get();
+                    if (m.imagePath() == null || !Files.exists(storage.resolve(m.imagePath()))) {
+                        repo.simpan(new Materi(m.id(), m.judul(), m.bangun(), m.isi(), salinGambar(c, storage)));
+                    }
+                    continue;
                 }
-                repo.simpan(new Materi(null, c.judul(), c.bangun(), c.isi(), path));
+                repo.simpan(new Materi(null, c.judul(), c.bangun(), c.isi(), salinGambar(c, storage)));
                 int id = repo.semuaMateri().stream().filter(m -> m.judul().equals(c.judul())).findFirst().orElseThrow().id();
                 for (String[] q : semuaSoal(c))
                     repo.simpan(new Soal(null, id, q[0], q[1], q[2], q[3], q[4], q[5]));

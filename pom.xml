@@ -90,6 +90,9 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <configuration>
                     <mainClass>org.delcom.ifs25010springboot.App</mainClass>
+                    <profiles>
+                        <profile>lokal</profile>
+                    </profiles>
                 </configuration>
             </plugin>
             <plugin>

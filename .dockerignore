@@ -1,0 +1,14 @@
+target/
+data/
+uploads/
+node_modules/
+.vaadin/
+.git/
+.idea/
+.m2/
+.env
+.env.*
+!.env.example
+*.zip
+trivy-results.sarif
+.trivy-cache/
