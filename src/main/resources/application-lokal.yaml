@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/proyek_pbo2026_geometri;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+app:
+  root-password: admin12345

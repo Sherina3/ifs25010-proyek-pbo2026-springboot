@@ -1,0 +1,55 @@
+GEOLAB — PROYEK AKHIR PBO 2026
+================================
+
+ISI YANG SUDAH TERSEDIA
+- 36 materi bangun ruang siap dibuka untuk 22 jenis bangun ruang (kubus, balok, tabung, kerucut, bola, prisma, limas, setengah bola, kerucut terpancung, limas terpancung, elipsoid, torus, oktahedron, tetrahedron, tabung berongga, dan lainnya).
+- 77 soal pilihan ganda yang sudah terhubung ke materi.
+- Gambar bangun ruang sudah disertakan di dalam proyek.
+- Login, daftar akun, role ADMIN/USER, dan password BCrypt.
+- CRUD materi dan soal untuk ADMIN; USER dapat belajar dan mengerjakan kuis.
+- Pencarian, pengurutan, riwayat nilai, kalkulator volume, profil, upload gambar, dan pratinjau/zoom.
+- Fitur AI dengan alur prompt -> pratinjau -> simpan soal (memerlukan API key milik pengguna).
+- Java 25, Spring Boot 4.1.2, Vaadin 25.3.4, JDBC, PostgreSQL untuk konfigurasi produksi, H2 untuk lokal.
+- Jenkinsfile berisi 8 stage, konfigurasi SonarQube, Trivy, dan JaCoCo.
+
+YANG BARU DI VERSI INI
+- 22 jenis bangun ruang di filter materi, form materi, dan kalkulator (file: domain/entity/Bangun.java).
+- 15 materi baru + 45 soal baru dengan gambar 3D (file: config/DataBangunBaru.java, gambar di src/main/resources/seed).
+  Materi baru ditambahkan otomatis saat aplikasi dijalankan; data lama tidak terhapus.
+- Dashboard baru: hero animasi, Galeri bangun ruang, kartu "Bangun ruang hari ini", misi belajar, dan lencana
+  (Pemula, Penjelajah, Ahli Bangun Ruang).
+- Perpustakaan materi punya filter Kategori (Prisma, Limas, Sisi lengkung, Beraturan).
+- Kalkulator memilih satuan (mm/cm/m), menampilkan rumus, dan konversi hasil ke liter.
+- Kartu rumus menampilkan rumus volume dan luas permukaan yang sesuai untuk setiap bangun.
+- Tampilan baru ada di bagian paling bawah src/main/frontend/themes/geolab/styles.css.
+
+MENAMBAH BANGUN RUANG SENDIRI
+1. Tambahkan satu baris baru di bawah daftar pada Bangun.java (label, kategori, ikon, rumus teks, nama ukuran).
+2. Tambahkan rumusnya di bagian switch pada method volume().
+3. Tambahkan materi di DataBangunBaru.java (opsional) dan gambar PNG di src/main/resources/seed.
+Jangan mengganti nama konstanta enum yang sudah ada karena nama itu tersimpan di database.
+
+CARA MENJALANKAN DI WINDOWS
+1. Pasang JDK 25 dan pastikan perintah `java -version` menunjukkan versi 25.
+2. Ekstrak ZIP ini.
+3. Klik dua kali JALANKAN.bat.
+4. Tunggu sampai terminal menampilkan `Started App`.
+5. Buka http://localhost:8080.
+
+DATABASE LOKAL
+Mode lokal menggunakan H2 berbasis file di folder data/. Tidak perlu memasang PostgreSQL untuk mencoba aplikasi. Jika kamu sudah memiliki data dari proyek sebelumnya, salin folder data/ dan uploads/ dari proyek lama ke folder proyek ini sebelum dijalankan. Nama file database lokal dipertahankan supaya akun, materi, dan riwayat lama tetap terbaca.
+
+AKUN ADMIN LOKAL
+Username: admin
+Password: admin12345
+
+Daftar akun baru akan otomatis mendapat role USER. Jangan gunakan password contoh di atas untuk deployment.
+
+CATATAN PENTING SEBELUM DIKUMPULKAN / DEPLOY
+1. Fitur AI membutuhkan endpoint OpenAI-compatible, API key, dan nama model yang aktif. Isi OPENAI_ENDPOINT, OPENAI_KEY, dan OPENAI_MODEL di file .env berdasarkan penyedia AI yang kamu gunakan. File .env tidak disertakan dalam ZIP dan jangan pernah diunggah ke GitHub.
+2. Unit test awal untuk domain dan use case sudah ditambahkan. Target JaCoCo 100% belum boleh dianggap tercapai sebelum seluruh test dijalankan dengan JDK 25 dan laporan coverage diperiksa.
+3. SonarQube, Trivy, Jenkins, dan deployment Delcom memerlukan server, token, kredensial, serta konfigurasi milik kelas/pengguna. ZIP ini tidak dapat melakukan deployment otomatis tanpa akses tersebut.
+4. Konfigurasi default untuk penggunaan lokal adalah H2. Untuk deployment, siapkan PostgreSQL dan variabel DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD, ROOT_USERNAME, ROOT_PASSWORD, serta APP_PORT sesuai lingkungan Delcom.
+5. Ubah password admin dan pastikan file rahasia tidak masuk ke repository.
+
+Status di atas ditulis apa adanya: aplikasi lokal dan data pembelajaran telah disiapkan, tetapi AI eksternal, pengujian coverage 100%, dan deployment tetap memerlukan kredensial/validasi lingkungan yang tidak bisa dibuat dari ZIP.

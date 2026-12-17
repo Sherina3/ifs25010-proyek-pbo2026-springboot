@@ -1,0 +1,7 @@
+target/
+data/
+uploads/
+.env
+node_modules/
+src/main/frontend/generated/
+.idea/
