@@ -1,5 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-
+/* Font eksternal (Google Fonts) dihapus: memblokir render. Memakai font sistem. */
 :root {
   --lumo-primary-color: #3478c8;
   --lumo-primary-color-50pct: rgba(52, 120, 200, .5);
@@ -7,7 +6,7 @@
   --lumo-primary-text-color: #285f9e;
   --lumo-border-radius-m: 12px;
   --lumo-border-radius-l: 18px;
-  --lumo-font-family: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  --lumo-font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
   --geo-ink: #203b5d;
   --geo-muted: #73859a;
   --geo-blue: #3478c8;
@@ -36,7 +35,7 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 }
 .geo-logo { display: flex; justify-content: center; margin-bottom: 2px; }
 .geo-logo svg { width: 124px; height: 66px; }
-.geo-judul { margin: 0; color: #244b7e; font: 800 clamp(1.8rem,5vw,2.15rem) 'Manrope',sans-serif; letter-spacing: -.04em; text-align: center; }
+.geo-judul { margin: 0; color: #244b7e; font: 800 clamp(1.8rem,5vw,2.15rem) 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: -.04em; text-align: center; }
 .geo-sub { margin: -8px 0 0; color: #5e7188; text-align: center; font-size: .98rem; }
 .geo-auth-hint { margin: 0 0 4px; color: #8795a7; font-size: .88rem; text-align: center; }
 .geo-auth-card vaadin-text-field, .geo-auth-card vaadin-password-field { width: 100%; }
@@ -59,7 +58,7 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 }
 .geo-brand { gap: 10px; padding: 4px 8px 26px; border-bottom: 1px solid var(--geo-line); }
 .geo-brand .geo-logo svg { width: 56px; height: 48px; }
-.geo-brand h3 { margin: 0; color: #244b7e; font: 800 1.25rem 'Manrope',sans-serif; }
+.geo-brand h3 { margin: 0; color: #244b7e; font: 800 1.25rem 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-brand vaadin-vertical-layout { gap: 0; }
 .geo-brand span { color: #91a1b4; font-size: .62rem; letter-spacing: .16em; font-weight: 700; }
 .geo-sidebar > vaadin-horizontal-layout + span, .geo-sidebar > span { margin: 7px 8px 0; color: #98a7b7; font-size: .66rem; letter-spacing: .13em; font-weight: 700; }
@@ -74,12 +73,12 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 .geo-topbar { box-sizing: border-box; min-height: 86px; padding: 15px clamp(20px,4vw,54px); background: rgba(255,255,255,.86); border-bottom: 1px solid var(--geo-line); }
 .geo-top-greeting { gap: 1px; }
 .geo-top-greeting span { color: #9aa9b8; font-size: .65rem; font-weight: 800; letter-spacing: .14em; }
-.geo-top-greeting h3 { margin: 0; color: #263f5d; font: 700 1.05rem 'Manrope',sans-serif; }
+.geo-top-greeting h3 { margin: 0; color: #263f5d; font: 700 1.05rem 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-role-pill { padding: 7px 12px; border-radius: 30px; color: #267e79; background: #e9f7f4; font-size: .68rem; font-weight: 800; letter-spacing: .08em; }
 .geo-content { box-sizing: border-box; padding: 34px clamp(18px,4vw,54px) 60px !important; max-width: 1600px; margin: 0 auto; }
 .geo-content vaadin-button { border-radius: 10px; transition: transform .15s ease,box-shadow .15s ease; }
 .geo-content vaadin-button:hover { transform: translateY(-1px); }
-.geo-content h1,.geo-content h2,.geo-content h3,.geo-content h4 { color: var(--geo-ink); font-family: 'Manrope','DM Sans',sans-serif; }
+.geo-content h1,.geo-content h2,.geo-content h3,.geo-content h4 { color: var(--geo-ink); font-family: 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-content p { color: var(--geo-muted); line-height: 1.7; }
 
 /* Dashboard */
@@ -88,7 +87,7 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 .geo-hero:after { content: ''; position: absolute; width: 350px; height: 350px; border: 1px solid rgba(255,255,255,.14); border-radius: 50%; right: 9%; top: -190px; box-shadow: 0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.03); }
 .geo-hero-copy { position: relative; z-index: 1; max-width: 620px; }
 .geo-hero-copy > span { color: #c4e8ef; font-size: .67rem; font-weight: 800; letter-spacing: .18em; }
-.geo-hero-copy h1 { white-space: pre-line; margin: 14px 0 10px; color: #fff; font: 800 clamp(1.8rem,4vw,2.8rem)/1.14 'Manrope',sans-serif; letter-spacing: -.045em; }
+.geo-hero-copy h1 { white-space: pre-line; margin: 14px 0 10px; color: #fff; font: 800 clamp(1.8rem,4vw,2.8rem)/1.14 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: -.045em; }
 .geo-hero-copy p { max-width: 520px; color: rgba(255,255,255,.82); margin-bottom: 0; }
 .geo-hero-art { position: relative; z-index: 1; width: 235px; height: 180px; flex: 0 0 235px; }
 .geo-hero-art > div { position: absolute; display: grid; place-items: center; color: rgba(255,255,255,.9); font-size: .62rem; font-weight: 800; letter-spacing: .1em; border: 1px solid rgba(255,255,255,.38); backdrop-filter: blur(5px); box-shadow: 0 15px 28px rgba(14,45,78,.12); }
@@ -99,7 +98,7 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 .geo-stat-card { flex: 1 1 0; min-width: 0; padding: 18px 20px; border: 1px solid var(--geo-line); border-radius: 17px; background: #fff; box-shadow: 0 6px 20px rgba(39,73,118,.035); }
 .geo-stat-card > span { color: #43a39d; font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
 .geo-stat-card h4 { margin: 9px 0 0; color: #71849a; font-size: .78rem; font-weight: 600; }
-.geo-stat-card h2 { margin: 2px 0; color: #2d5f98; font: 800 1.8rem 'Manrope',sans-serif; }
+.geo-stat-card h2 { margin: 2px 0; color: #2d5f98; font: 800 1.8rem 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-stat-card p { margin: 0; font-size: .72rem; }
 .geo-section-heading { margin-top: 15px; gap: 1px; }
 .geo-section-heading h2 { margin: 0; font-size: 1.28rem; font-weight: 800; letter-spacing: -.025em; }
@@ -144,19 +143,19 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 .geo-question-card vaadin-radio-button { padding: 5px 0; }
 .geo-primary-button { min-height: 44px; padding: 0 20px; color: #fff; border: 0; border-radius: 11px; background: linear-gradient(110deg,#3976c9,#319b9a); box-shadow: 0 7px 16px rgba(57,118,201,.16); font-weight: 700; }
 .geo-result-dialog { min-width: min(420px,90vw); }
-.geo-result-dialog h1 { color: #3478c8; font: 800 2.7rem 'Manrope',sans-serif; }
+.geo-result-dialog h1 { color: #3478c8; font: 800 2.7rem 'Segoe UI', system-ui, Arial, sans-serif; }
 
 /* Utility pages */
 .geo-calculator-panel { gap: 16px; }
 .geo-calculator-fields { padding: 16px; border-radius: 13px; background: #f6f9fc; }
 .geo-calculator-result { padding: 18px; border-radius: 14px; background: #eaf7f4; }
 .geo-calculator-result span { color: #31847e; font-size: .68rem; font-weight: 800; letter-spacing: .13em; }
-.geo-calculator-result h1 { margin: 5px 0; color: #286c81; font: 800 2rem 'Manrope',sans-serif; }
+.geo-calculator-result h1 { margin: 5px 0; color: #286c81; font: 800 2rem 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-history-list { gap: 10px; }
 .geo-history-row { box-sizing: border-box; padding: 17px 20px; border: 1px solid var(--geo-line); border-radius: 14px; background: #fff; }
 .geo-history-row h3 { margin: 0; font-size: .95rem; }
 .geo-history-row span { color: #8293a6; font-size: .75rem; }
-.geo-history-score { margin: 0; color: #3478c8 !important; font: 800 1.6rem 'Manrope',sans-serif; }
+.geo-history-score { margin: 0; color: #3478c8 !important; font: 800 1.6rem 'Segoe UI', system-ui, Arial, sans-serif; }
 .geo-empty-state { padding: 42px 24px; text-align: center; border: 1px dashed #cbd8e5; border-radius: 18px; background: #fff; }
 .geo-empty-state h3 { margin-bottom: 5px; }
 .geo-profile-panel { gap: 14px; }
@@ -362,3 +361,9 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
   .geo-material-card, .geo-action-card, .geo-stat-card, .geo-shape-chip, .geo-daily-card, .geo-mission-card,
   .geo-hero .geo-hero-art > div.geo-orb, .geo-daily-glyph { animation: none; transition: none; }
 }
+
+
+/* Aksesibilitas */
+.geo-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.geo-brand .geo-brand-name { margin: 0; color: #244b7e; font: 800 1.25rem 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: normal; }
+.geo-top-greeting .geo-greeting-name { margin: 0; color: #263f5d; font: 700 1.05rem 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: normal; }

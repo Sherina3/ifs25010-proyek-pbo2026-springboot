@@ -9,15 +9,18 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.BeforeEnterEvent;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.BeforeEnterObserver;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLink;
 import org.delcom.ifs25010springboot.usecase.GeoUseCase;
 
 @Route("register")
+@PageTitle("Daftar Akun | GeoLab")
 public class RegisterView extends VerticalLayout implements BeforeEnterObserver {
     public RegisterView(GeoUseCase geo) {
         addClassName("geo-auth-page");
+        getElement().setAttribute("role", "main");
         setSizeFull();
         setPadding(false);
         setSpacing(false);

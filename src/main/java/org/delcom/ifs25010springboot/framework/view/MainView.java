@@ -10,6 +10,7 @@ import com.vaadin.flow.component.notification.Notification;
 import com.vaadin.flow.component.orderedlayout.*;
 import com.vaadin.flow.component.radiobutton.RadioButtonGroup;
 import com.vaadin.flow.component.textfield.*;
+import com.vaadin.flow.component.Component;
 import com.vaadin.flow.router.*;
 import java.time.LocalDate;
 import java.util.*;
@@ -19,6 +20,7 @@ import org.delcom.ifs25010springboot.domain.exception.DomainException;
 import org.delcom.ifs25010springboot.usecase.GeoUseCase;
 
 @Route("")
+@PageTitle("Beranda | GeoLab")
 public class MainView extends VerticalLayout implements BeforeEnterObserver {
     private static final String MATERI = "materi";
     private static final String KALKULATOR = "kalkulator";
@@ -47,6 +49,29 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         if (user == null) { event.forwardTo(LoginView.class); return; }
         renderShell();
         tampilkan(event);
+        pastikanAdaH1(event);
+    }
+
+    /** Aksesibilitas: setiap halaman wajib punya satu heading level-1 (aturan Axe page-has-heading-one). */
+    private void pastikanAdaH1(BeforeEnterEvent event) {
+        if (adaH1(isi)) return;
+        var judul = new H1(judulHalaman(event));
+        judul.addClassName("geo-sr-only");
+        isi.addComponentAsFirst(judul);
+    }
+
+    private static boolean adaH1(Component c) {
+        return c instanceof H1 || c.getChildren().anyMatch(MainView::adaH1);
+    }
+
+    private String judulHalaman(BeforeEnterEvent event) {
+        var path = event.getLocation().getPath();
+        if (path.startsWith(MATERI)) return "Materi bangun ruang";
+        if (path.startsWith(KALKULATOR)) return "Kalkulator volume";
+        if (path.startsWith(RIWAYAT)) return "Riwayat kuis";
+        if (path.startsWith("profil")) return "Profil pengguna";
+        if (path.startsWith(KELOLA)) return "Kelola materi";
+        return "Beranda GeoLab";
     }
 
     /** Menampilkan isi halaman; setiap route turunan mengganti method ini. */
@@ -74,6 +99,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route(MATERI)
+    @PageTitle("Materi | GeoLab")
     public static class MateriView extends MainView {
         public MateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -89,6 +115,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route("materi/:id")
+    @PageTitle("Detail Materi | GeoLab")
     public static class DetailMateriView extends MainView {
         public DetailMateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -99,6 +126,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route(KALKULATOR)
+    @PageTitle("Kalkulator Volume | GeoLab")
     public static class KalkulatorView extends MainView {
         public KalkulatorView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -107,6 +135,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route(RIWAYAT)
+    @PageTitle("Riwayat Kuis | GeoLab")
     public static class RiwayatView extends MainView {
         public RiwayatView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -115,6 +144,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route("profil")
+    @PageTitle("Profil | GeoLab")
     public static class ProfilView extends MainView {
         public ProfilView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -123,6 +153,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     }
 
     @Route(KELOLA)
+    @PageTitle("Kelola Materi | GeoLab")
     public static class KelolaMateriView extends MainView {
         public KelolaMateriView(GeoUseCase geo, FileStorage storage) { super(geo, storage); }
 
@@ -132,7 +163,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
 
     private void renderShell() {
         removeAll();
-        var brand = new HorizontalLayout(Tema.logo(), new VerticalLayout(new H3("GeoLab"), new Span("RUANG BELAJAR")));
+        var brand = new HorizontalLayout(Tema.logo(), new VerticalLayout(brandNama(), new Span("RUANG BELAJAR")));
         brand.addClassName("geo-brand");
         brand.setAlignItems(Alignment.CENTER);
         brand.setSpacing(false);
@@ -153,22 +184,26 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         keluar.addClassName("geo-logout");
         var side = new VerticalLayout(brand, new Span("MENU UTAMA"), nav, sidebarBottom, keluar);
         side.addClassName("geo-sidebar");
+        side.getElement().setAttribute("role", "navigation");
+        side.getElement().setAttribute("aria-label", "Menu utama");
         side.setPadding(true);
         side.setSpacing(true);
         side.setWidth("252px");
 
-        var greeting = new VerticalLayout(new Span("WORKSPACE PEMBELAJARAN"), new H3("Halo, " + user.fullName() + "!"));
+        var greeting = new VerticalLayout(new Span("WORKSPACE PEMBELAJARAN"), sapaan("Halo, " + user.fullName() + "!"));
         greeting.addClassName("geo-top-greeting");
         var role = new Span(user.admin() ? "ADMIN" : "PESERTA");
         role.addClassName("geo-role-pill");
         var top = new HorizontalLayout(greeting, role);
         top.addClassName("geo-topbar");
+        top.getElement().setAttribute("role", "banner");
         top.setWidthFull();
         top.setAlignItems(Alignment.CENTER);
         top.expand(greeting);
 
         isi.removeAll();
         isi.addClassName("geo-content");
+        isi.getElement().setAttribute("role", "main");
         isi.setPadding(false);
         isi.setSpacing(true);
         isi.setWidthFull();
@@ -186,6 +221,18 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         layout.setAlignItems(Alignment.STRETCH);
         layout.expand(content);
         add(layout);
+    }
+
+    private static Span brandNama() {
+        var s = new Span("GeoLab");
+        s.addClassName("geo-brand-name");
+        return s;
+    }
+
+    private static Span sapaan(String teks) {
+        var s = new Span(teks);
+        s.addClassName("geo-greeting-name");
+        return s;
     }
 
     private Button navButton(String icon, String label, Runnable action) {
