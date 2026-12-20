@@ -24,18 +24,27 @@ public class CachePolicyFilter implements Filter {
         if (req instanceof HttpServletRequest r && res instanceof HttpServletResponse w
                 && r.getRequestURI().contains("/VAADIN/build/")) {
             w.setHeader("Cache-Control", NILAI);
-            chain.doFilter(req, new HttpServletResponseWrapper(w) {
-                @Override public void setHeader(String name, String value) {
-                    if (!"Cache-Control".equalsIgnoreCase(name) && !"Pragma".equalsIgnoreCase(name)
-                            && !"Expires".equalsIgnoreCase(name)) super.setHeader(name, value);
-                }
-                @Override public void addHeader(String name, String value) {
-                    if (!"Cache-Control".equalsIgnoreCase(name) && !"Pragma".equalsIgnoreCase(name)
-                            && !"Expires".equalsIgnoreCase(name)) super.addHeader(name, value);
-                }
-            });
+            chain.doFilter(req, new TanpaTimpaCache(w));
             return;
         }
         chain.doFilter(req, res);
+    }
+
+    private static boolean headerCache(String nama) {
+        return "Cache-Control".equalsIgnoreCase(nama) || "Pragma".equalsIgnoreCase(nama)
+                || "Expires".equalsIgnoreCase(nama);
+    }
+
+    /** Mencegah komponen lain menimpa header cache yang sudah diatur. */
+    private static final class TanpaTimpaCache extends HttpServletResponseWrapper {
+        TanpaTimpaCache(HttpServletResponse response) { super(response); }
+
+        @Override public void setHeader(String nama, String nilai) {
+            if (!headerCache(nama)) super.setHeader(nama, nilai);
+        }
+
+        @Override public void addHeader(String nama, String nilai) {
+            if (!headerCache(nama)) super.addHeader(nama, nilai);
+        }
     }
 }
