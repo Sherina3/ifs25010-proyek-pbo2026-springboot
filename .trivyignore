@@ -1,0 +1,12 @@
+# Temuan Trivy pada package-lock.json (dependensi frontend bawaan Vaadin 25.3.4).
+# Paket ini dibundel oleh Vaadin; versi perbaikannya belum tersedia di platform Vaadin.
+# exp: tanggal kedaluwarsa - setelah itu Trivy akan melaporkannya lagi, jadi ingat untuk upgrade.
+
+# dompurify 3.4.17 -> fix 3.5.0 (hanya berbahaya bila SAFE_FOR_TEMPLATES + template engine; tidak dipakai di app ini)
+CVE-2026-144292 exp:2027-02-28
+
+# react-router 8.5.0 -> fix 8.5.1 (butuh SSR + lazy route discovery; Vaadin Flow tidak menjalankan SSR React Router)
+CVE-2026-139995 exp:2027-02-28
+
+# react-router 8.5.0 -> fix 8.5.1 (prototype pollution di Framework mode data deserialization; tidak dipakai)
+CVE-2026-139996 exp:2027-02-28
