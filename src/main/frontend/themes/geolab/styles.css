@@ -367,3 +367,7 @@ html, body { min-height: 100%; margin: 0; background: #f3f7fb; }
 .geo-sr-only { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 .geo-brand .geo-brand-name { margin: 0; color: #244b7e; font: 800 1.25rem 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: normal; }
 .geo-top-greeting .geo-greeting-name { margin: 0; color: #263f5d; font: 700 1.05rem 'Segoe UI', system-ui, Arial, sans-serif; letter-spacing: normal; }
+
+/* Indikator koneksi Vaadin: sembunyikan saat online agar tidak dianggap konten di luar landmark;
+   tetap tampil ketika koneksi terputus atau sedang menyambung ulang. */
+vaadin-connection-indicator:not([offline]):not([reconnecting]) { display: none !important; }
