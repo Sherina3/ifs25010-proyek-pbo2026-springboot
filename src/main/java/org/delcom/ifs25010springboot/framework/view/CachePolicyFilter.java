@@ -30,14 +30,14 @@ public class CachePolicyFilter implements Filter {
         chain.doFilter(req, res);
     }
 
-    private static boolean headerCache(String nama) {
-        return "Cache-Control".equalsIgnoreCase(nama) || "Pragma".equalsIgnoreCase(nama)
-                || "Expires".equalsIgnoreCase(nama);
-    }
-
     /** Mencegah komponen lain menimpa header cache yang sudah diatur. */
     private static final class TanpaTimpaCache extends HttpServletResponseWrapper {
         TanpaTimpaCache(HttpServletResponse response) { super(response); }
+
+        private static boolean headerCache(String nama) {
+            return "Cache-Control".equalsIgnoreCase(nama) || "Pragma".equalsIgnoreCase(nama)
+                    || "Expires".equalsIgnoreCase(nama);
+        }
 
         @Override public void setHeader(String nama, String nilai) {
             if (!headerCache(nama)) super.setHeader(nama, nilai);

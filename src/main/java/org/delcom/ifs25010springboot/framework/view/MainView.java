@@ -27,6 +27,8 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     private static final String RIWAYAT = "riwayat";
     private static final String KELOLA = "kelola";
     private static final String JENIS_BANGUN = "Jenis bangun";
+    private static final String JUDUL_KALKULATOR = "Kalkulator volume";
+    private static final String JUDUL_RIWAYAT = "Riwayat kuis";
     private static final String TOMBOL_UTAMA = "geo-primary-button";
 
     private final GeoUseCase geo;
@@ -67,8 +69,8 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
     private String judulHalaman(BeforeEnterEvent event) {
         var path = event.getLocation().getPath();
         if (path.startsWith(MATERI)) return "Materi bangun ruang";
-        if (path.startsWith(KALKULATOR)) return "Kalkulator volume";
-        if (path.startsWith(RIWAYAT)) return "Riwayat kuis";
+        if (path.startsWith(KALKULATOR)) return JUDUL_KALKULATOR;
+        if (path.startsWith(RIWAYAT)) return JUDUL_RIWAYAT;
         if (path.startsWith("profil")) return "Profil pengguna";
         if (path.startsWith(KELOLA)) return "Kelola materi";
         return "Beranda GeoLab";
@@ -175,7 +177,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
         nav.add(navButton("⌂", "Beranda", () -> ke("")),
                 navButton("▦", "Materi", () -> ke(MATERI)),
                 navButton("∑", "Kalkulator", () -> ke(KALKULATOR)),
-                navButton("✓", "Riwayat kuis", () -> ke(RIWAYAT)),
+                navButton("✓", JUDUL_RIWAYAT, () -> ke(RIWAYAT)),
                 navButton("◉", "Profil", () -> ke("profil")));
         if (user.admin()) nav.add(navButton("＋", "Kelola materi", () -> ke(KELOLA)));
         var sidebarBottom = new VerticalLayout(new Span("BELAJAR SETIAP HARI"), new Paragraph("Pahami konsep, coba rumus, lalu uji kemampuanmu."));
@@ -304,7 +306,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
 
         var head = sectionHeading("Mulai dari sini", "Pilih jalur belajar yang ingin kamu jelajahi.");
         var shortcuts = new HorizontalLayout(actionCard("▦", "Jelajahi materi", "Kenali bentuk, sifat, dan rumus bangun ruang.", "Buka materi", () -> ke(MATERI)),
-                actionCard("∑", "Kalkulator volume", "Masukkan ukuran dan hitung volume secara langsung.", "Coba kalkulator", () -> ke(KALKULATOR)),
+                actionCard("∑", JUDUL_KALKULATOR, "Masukkan ukuran dan hitung volume secara langsung.", "Coba kalkulator", () -> ke(KALKULATOR)),
                 actionCard("✓", "Uji pemahaman", "Kerjakan latihan pilihan ganda dan simpan nilaimu.", "Pilih kuis", () -> ke(MATERI)));
         shortcuts.addClassName("geo-shortcuts");
 
@@ -646,7 +648,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
 
     void kalkulator() {
         isi.removeAll();
-        isi.add(sectionHeading("Kalkulator volume", "Pilih bangun ruang, pilih satuan, masukkan ukuran, dan dapatkan hasil perhitungan."));
+        isi.add(sectionHeading(JUDUL_KALKULATOR, "Pilih bangun ruang, pilih satuan, masukkan ukuran, dan dapatkan hasil perhitungan."));
         var bangun = new ComboBox<Bangun>("Pilih bangun ruang", Bangun.values());
         bangun.setItemLabelGenerator(x -> x.ikon + "  " + x.label);
         bangun.setWidthFull();
@@ -714,7 +716,7 @@ public class MainView extends VerticalLayout implements BeforeEnterObserver {
 
     void riwayat() {
         isi.removeAll();
-        isi.add(sectionHeading("Riwayat kuis", "Lihat hasil latihan yang pernah kamu kerjakan."));
+        isi.add(sectionHeading(JUDUL_RIWAYAT, "Lihat hasil latihan yang pernah kamu kerjakan."));
         var data = geo.riwayat(user);
         if (data.isEmpty()) { var empty = new Div(new H3("Belum ada riwayat"), new Paragraph("Selesaikan latihan pada salah satu materi untuk melihat hasilnya di sini."), new Button("Cari materi", e -> ke(MATERI))); empty.addClassName("geo-empty-state"); isi.add(empty); return; }
         var grid = new VerticalLayout(); grid.addClassName("geo-history-list");
